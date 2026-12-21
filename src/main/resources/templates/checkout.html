@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+    <h2>Checkout</h2>
+    <div class="card">
+        <h3>Order summary</h3>
+        <table>
+            <tr th:each="l : ${lines}">
+                <td th:text="${l.quantity} + ' × ' + ${l.bag.name} + ' (' + ${l.bag.weightKg} + ' kg)'"></td>
+                <td class="num" th:text="'₹' + ${#numbers.formatDecimal(l.subtotal, 1, 'COMMA', 2, 'POINT')}"></td>
+            </tr>
+            <tr>
+                <th>Total</th>
+                <th class="num" th:text="'₹' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}"></th>
+            </tr>
+        </table>
+    </div>
+
+    <form class="card" th:action="@{/checkout}" method="post" autocomplete="off">
+        <div class="error" th:if="${error}" th:text="${error}"></div>
+        <h3>Shipping address</h3>
+        <textarea name="address" rows="3" required th:text="${address}"></textarea>
+
+        <h3>Payment (demo gateway)</h3>
+        <p class="muted">Test card: 4242 4242 4242 4242, any future expiry, any 3-digit CVV. Cards ending 0002 are declined.</p>
+        <label>Name on card</label>
+        <input name="cardName" th:value="${cardName}" required>
+        <label>Card number</label>
+        <input name="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+        <div class="row">
+            <div><label>Expiry (MM/YY)</label><input name="expiry" placeholder="12/29" required></div>
+            <div><label>CVV</label><input name="cvv" inputmode="numeric" maxlength="4" required></div>
+        </div>
+        <p><button class="primary" type="submit"
+                   th:text="'Pay ₹' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">Pay</button></p>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - Rice Store'">Rice Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav">
+    <a class="brand" th:href="@{/shop}">🌾 Rice Store</a>
+    <span th:text="'Hi, ' + ${session.userName}"></span>
+    <a th:href="@{/shop}">Shop</a>
+    <a th:href="@{/cart}">Cart<span th:if="${cartCount != null and cartCount > 0}" th:text="' (' + ${cartCount} + ')'"></span></a>
+    <a th:href="@{/orders}">My orders</a>
+    <form th:action="@{/logout}" method="post"><button type="submit">Log out</button></form>
+</nav>
+</body>
+</html>
